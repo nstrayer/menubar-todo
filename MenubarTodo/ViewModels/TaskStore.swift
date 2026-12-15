@@ -41,10 +41,28 @@ class TaskStore: ObservableObject {
         save()
     }
 
+    func updateTaskTitle(_ task: Task, title: String) {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let index = tasks.firstIndex(where: { $0.id == task.id }) else { return }
+        tasks[index].title = trimmed
+        save()
+    }
+
     func updateTaskNotes(_ task: Task, notes: String?) {
         guard let index = tasks.firstIndex(where: { $0.id == task.id }) else { return }
         let trimmed = notes?.trimmingCharacters(in: .whitespacesAndNewlines)
         tasks[index].notes = (trimmed?.isEmpty ?? true) ? nil : trimmed
+        save()
+    }
+
+    func movePendingTask(from source: IndexSet, to destination: Int) {
+        var pendingIds = pendingTasks.map { $0.id }
+        pendingIds.move(fromOffsets: source, toOffset: destination)
+
+        let reorderedPending = pendingIds.compactMap { id in tasks.first { $0.id == id } }
+        let completed = completedTasks
+        tasks = reorderedPending + completed
         save()
     }
 

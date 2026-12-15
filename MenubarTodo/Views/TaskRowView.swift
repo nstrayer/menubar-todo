@@ -5,9 +5,13 @@ struct TaskRowView: View {
     let isExpanded: Bool
     let onToggle: () -> Void
     let onTap: () -> Void
+    let onTitleChange: (String) -> Void
     let onNotesChange: (String?) -> Void
 
+    @State private var isEditingTitle: Bool = false
+    @State private var editingTitleText: String = ""
     @State private var notesText: String = ""
+    @FocusState private var isTitleFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -19,11 +23,23 @@ struct TaskRowView: View {
                 .buttonStyle(.plain)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(task.title)
-                        .strikethrough(task.isCompleted)
-                        .foregroundColor(task.isCompleted ? .secondary : .primary)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
+                    if isEditingTitle {
+                        TextField("Task title", text: $editingTitleText)
+                            .textFieldStyle(.plain)
+                            .focused($isTitleFocused)
+                            .onSubmit { commitTitleEdit() }
+                    } else {
+                        Text(task.title)
+                            .strikethrough(task.isCompleted)
+                            .foregroundColor(task.isCompleted ? .secondary : .primary)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
+                            .onTapGesture(count: 2) {
+                                editingTitleText = task.title
+                                isEditingTitle = true
+                                isTitleFocused = true
+                            }
+                    }
 
                     if !isExpanded && task.notes != nil {
                         HStack(spacing: 2) {
@@ -38,13 +54,14 @@ struct TaskRowView: View {
 
                 Spacer()
 
-                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-            .contentShape(Rectangle())
-            .onTapGesture {
-                onTap()
+                Button(action: onTap) {
+                    Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .frame(width: 24, height: 24)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
 
             if isExpanded {
@@ -64,6 +81,19 @@ struct TaskRowView: View {
         }
         .onChange(of: task.notes) { newValue in
             notesText = newValue ?? ""
+        }
+        .onChange(of: isTitleFocused) { focused in
+            if !focused && isEditingTitle {
+                commitTitleEdit()
+            }
+        }
+    }
+
+    private func commitTitleEdit() {
+        isEditingTitle = false
+        let trimmed = editingTitleText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty && trimmed != task.title {
+            onTitleChange(trimmed)
         }
     }
 }

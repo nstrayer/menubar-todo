@@ -12,7 +12,6 @@
 		A10001AC /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001BC /* TaskStore.swift */; };
 		A10001AD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001BD /* ContentView.swift */; };
 		A10001AE /* TaskInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001BE /* TaskInputView.swift */; };
-		A10001AF /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001BF /* TaskListView.swift */; };
 		A10001B0 /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001C0 /* TaskRowView.swift */; };
 		A10001B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10001C1 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -24,7 +23,6 @@
 		A10001BC /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
 		A10001BD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10001BE /* TaskInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskInputView.swift; sourceTree = "<group>"; };
-		A10001BF /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
 		A10001C0 /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
 		A10001C1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10001C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -93,7 +91,6 @@
 			children = (
 				A10001BD /* ContentView.swift */,
 				A10001BE /* TaskInputView.swift */,
-				A10001BF /* TaskListView.swift */,
 				A10001C0 /* TaskRowView.swift */,
 			);
 			path = Views;
@@ -173,7 +170,6 @@
 				A10001AC /* TaskStore.swift in Sources */,
 				A10001AD /* ContentView.swift in Sources */,
 				A10001AE /* TaskInputView.swift in Sources */,
-				A10001AF /* TaskListView.swift in Sources */,
 				A10001B0 /* TaskRowView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
