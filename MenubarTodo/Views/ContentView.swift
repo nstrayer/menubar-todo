@@ -13,27 +13,48 @@ struct ContentView: View {
                 newTaskText = ""
             }
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    TaskListView(
-                        title: "To Do",
-                        tasks: taskStore.pendingTasks,
-                        expandedTaskId: expandedTaskId,
-                        onToggle: { task in taskStore.toggleTask(task) },
-                        onTap: { task in toggleExpanded(task) },
-                        onNotesChange: { task, notes in taskStore.updateTaskNotes(task, notes: notes) }
-                    )
+            List {
+                if taskStore.pendingTasks.isEmpty {
+                    Text("No tasks")
+                        .foregroundColor(.gray)
+                        .italic()
+                } else {
+                    ForEach(taskStore.pendingTasks) { task in
+                        TaskRowView(
+                            task: task,
+                            isExpanded: expandedTaskId == task.id,
+                            onToggle: { taskStore.toggleTask(task) },
+                            onTap: { toggleExpanded(task) },
+                            onTitleChange: { title in taskStore.updateTaskTitle(task, title: title) },
+                            onNotesChange: { notes in taskStore.updateTaskNotes(task, notes: notes) }
+                        )
+                        .listRowSeparator(.hidden)
+                    }
+                    .onMove(perform: taskStore.movePendingTask)
+                }
 
-                    TaskListView(
-                        title: "Done",
-                        tasks: taskStore.completedTasks,
-                        expandedTaskId: expandedTaskId,
-                        onToggle: { task in taskStore.toggleTask(task) },
-                        onTap: { task in toggleExpanded(task) },
-                        onNotesChange: { task, notes in taskStore.updateTaskNotes(task, notes: notes) }
-                    )
+                Section("Done") {
+                    if taskStore.completedTasks.isEmpty {
+                        Text("No tasks")
+                            .foregroundColor(.gray)
+                            .italic()
+                    } else {
+                        ForEach(taskStore.completedTasks) { task in
+                            TaskRowView(
+                                task: task,
+                                isExpanded: expandedTaskId == task.id,
+                                onToggle: { taskStore.toggleTask(task) },
+                                onTap: { toggleExpanded(task) },
+                                onTitleChange: { title in taskStore.updateTaskTitle(task, title: title) },
+                                onNotesChange: { notes in taskStore.updateTaskNotes(task, notes: notes) }
+                            )
+                            .listRowSeparator(.hidden)
+                        }
+                    }
                 }
             }
+            .listStyle(.plain)
+            .focusable(false)
 
             if taskStore.hasCompletedTasks {
                 Divider()
